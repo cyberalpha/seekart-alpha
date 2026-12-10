@@ -13,7 +13,7 @@ export const validatePassword = (password: string): { valid: boolean; error?: st
     return { valid: true };
   } catch (error) {
     if (error instanceof z.ZodError) {
-      return { valid: false, error: error.errors[0].message };
+      return { valid: false, error: error.issues[0].message };
     }
     return { valid: false, error: "Error de validación" };
   }
